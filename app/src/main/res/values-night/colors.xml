@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 夜间色板：与日间资源同名，系统切换深色模式时自动选用。 -->
+    <color name="chat_background">#121417</color>
+    <color name="chat_surface">#1B2026</color>
+    <color name="chat_surface_variant">#272D35</color>
+    <color name="chat_outline">#343C46</color>
+
+    <color name="chat_text_primary">#E8E8E8</color>
+    <color name="chat_text_secondary">#BBC2CC</color>
+    <color name="chat_text_hint">#9CA6B2</color>
+
+    <color name="chat_accent">#F0A387</color>
+    <color name="chat_on_accent">#21130E</color>
+    <color name="chat_brand">#E7A58C</color>
+    <color name="chat_brand_container">#302520</color>
+    <color name="chat_deep_think_unselected">#B4BCC8</color>
+    <color name="chat_error">#FFB4AB</color>
+    <color name="chat_on_error">#690005</color>
+
+    <!-- 对话气泡：固定使用需求中指定的夜间色值。 -->
+    <color name="chat_user_bubble_background">#1E3A5F</color>
+    <color name="chat_user_bubble_text">#E6F0FF</color>
+    <color name="chat_assistant_text">#E8E8E8</color>
+
+    <color name="chat_ripple">#33F0A387</color>
+    <color name="chat_scrim">#99000000</color>
+</resources>

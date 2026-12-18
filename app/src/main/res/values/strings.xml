@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chat Deepseek</string>
+
+    <string name="open_history">打开历史对话</string>
+    <string name="new_chat">新会话</string>
+    <string name="open_settings">设置</string>
+    <string name="brand_mark_description">DeepSeek 鲸鱼标志</string>
+    <string name="welcome_greeting">有什么我能帮你的吗？</string>
+    <string name="input_hint">发消息…</string>
+    <string name="add_attachment">添加附件</string>
+    <string name="send_message">发送消息</string>
+    <string name="deep_think">深度思考</string>
+
+    <!-- 阶段 A 的可见控件占位反馈；真正功能在对应阶段接入后替换。 -->
+    <string name="history_coming_soon">历史会话功能将在后续阶段接入</string>
+    <string name="new_chat_coming_soon">新会话功能将在后续阶段接入</string>
+    <string name="settings_coming_soon">设置功能将在后续阶段接入</string>
+    <string name="attachment_coming_soon">附件功能将在后续阶段接入</string>
+    <string name="chat_coming_soon">对话功能将在后续阶段接入</string>
+</resources>

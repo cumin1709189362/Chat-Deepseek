@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 深度思考：两条交叉轨道与原子核圆点；由 Chip 的 checked 状态着色。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:rotation="-45">
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M12,7.15A10.4,4.85 0,1 1,12 16.85A10.4,4.85 0,1 1,12 7.15"
+            android:strokeColor="#FF000000"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="2.1" />
+    </group>
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:rotation="45">
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M12,7.15A10.4,4.85 0,1 1,12 16.85A10.4,4.85 0,1 1,12 7.15"
+            android:strokeColor="#FF000000"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="2.1" />
+    </group>
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M12,10.65A1.35,1.35 0,1 0,12 13.35A1.35,1.35 0,1 0,12 10.65Z" />
+</vector>

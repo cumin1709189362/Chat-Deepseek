@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 阶段 A 的临时启动图标：对话气泡与两行短文字，全部位于自适应图标安全区内。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M52,29h4c12.7,0 23,10.3 23,23S68.7,75 56,75c-2.2,0 -4.4,-0.3 -6.4,-0.9L36,80l4.4,-11.1C35.6,64.8 34,59.6 34,52C34,39.3 42.3,29 52,29h0z" />
+    <path
+        android:fillColor="#FFD97757"
+        android:pathData="M46,45h22v4H46zM46,54h15v4H46z" />
+</vector>

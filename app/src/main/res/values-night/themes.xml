@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 夜间只覆盖系统栏图标明暗；其余 Theme 属性继承日间的基础定义。 -->
+    <style name="Theme.ChatDeepseek" parent="Base.Theme.ChatDeepseek">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

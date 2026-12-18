@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 仍是 Material Components 的 View 体系；DayNight 负责跟随系统。 -->
+    <style name="Base.Theme.ChatDeepseek" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/chat_accent</item>
+        <item name="colorOnPrimary">@color/chat_on_accent</item>
+        <item name="colorPrimaryContainer">@color/chat_user_bubble_background</item>
+        <item name="colorOnPrimaryContainer">@color/chat_text_primary</item>
+        <item name="colorSecondary">@color/chat_brand</item>
+        <item name="colorOnSecondary">@color/chat_on_accent</item>
+        <item name="colorSurface">@color/chat_surface</item>
+        <item name="colorOnSurface">@color/chat_text_primary</item>
+        <item name="colorSurfaceVariant">@color/chat_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/chat_text_secondary</item>
+        <item name="colorOutline">@color/chat_outline</item>
+        <item name="colorError">@color/chat_error</item>
+        <item name="colorOnError">@color/chat_on_error</item>
+        <item name="colorControlNormal">@color/chat_text_primary</item>
+        <item name="colorControlActivated">@color/chat_accent</item>
+        <item name="colorControlHighlight">@color/chat_ripple</item>
+
+        <item name="android:colorBackground">@color/chat_background</item>
+        <item name="android:textColorPrimary">@color/chat_text_primary</item>
+        <item name="android:textColorSecondary">@color/chat_text_secondary</item>
+        <item name="android:textColorHint">@color/chat_text_hint</item>
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textViewStyle">@style/Widget.ChatDeepseek.TextView</item>
+
+        <item name="android:windowBackground">@color/chat_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.ChatDeepseek" parent="Base.Theme.ChatDeepseek" />
+</resources>

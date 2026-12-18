@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TextAppearance.ChatDeepseek.TopBar" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textColor">@color/chat_text_primary</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.ChatDeepseek.Welcome" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textColor">@color/chat_text_primary</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="Widget.ChatDeepseek.TextView" parent="Widget.AppCompat.TextView">
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textColor">@color/chat_text_primary</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="Widget.ChatDeepseek.IconButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:layout_width">@dimen/chat_action_button_size</item>
+        <item name="android:layout_height">@dimen/chat_action_button_size</item>
+        <item name="android:padding">@dimen/chat_icon_padding</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+
+    <style name="Widget.ChatDeepseek.MessageInput" parent="Widget.AppCompat.EditText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@null</item>
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textColor">@color/chat_text_primary</item>
+        <item name="android:textColorHint">@color/chat_text_hint</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">normal</item>
+        <!-- 单行时灰色提示文字在 48dp 最小高度内垂直居中；多行时仍以整块内容居中。 -->
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:minHeight">@dimen/chat_input_min_height</item>
+        <item name="android:paddingTop">@dimen/chat_input_vertical_padding</item>
+        <item name="android:paddingBottom">@dimen/chat_input_vertical_padding</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:maxLines">6</item>
+        <item name="android:scrollbars">vertical</item>
+        <item name="android:overScrollMode">ifContentScrolls</item>
+        <item name="android:inputType">textCapSentences|textMultiLine</item>
+        <item name="android:imeOptions">flagNoExtractUi</item>
+        <item name="android:importantForAutofill">no</item>
+    </style>
+
+    <style name="Widget.ChatDeepseek.DeepThinkChip" parent="Widget.Material3.Chip.Filter">
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textColor">@color/deep_think_chip_content</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="chipBackgroundColor">@color/deep_think_chip_background</item>
+        <item name="chipStrokeColor">@color/deep_think_chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipIconTint">@color/deep_think_chip_content</item>
+        <item name="chipIconSize">16dp</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="chipStartPadding">8dp</item>
+        <item name="iconStartPadding">0dp</item>
+        <item name="iconEndPadding">0dp</item>
+        <item name="textStartPadding">6dp</item>
+        <item name="textEndPadding">10dp</item>
+        <item name="chipEndPadding">8dp</item>
+        <item name="chipIconVisible">true</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="closeIconVisible">false</item>
+    </style>
+</resources>
