@@ -56,13 +56,17 @@
             app:tint="@color/chat_text_primary" />
     </LinearLayout>
 
-    <!-- 预留给阶段 C/E 的消息列表；阶段 A 无数据、无 Adapter。 -->
+    <!-- 阶段 C 的消息列表；阶段 E 再接入 Room 与多会话历史。 -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/messageList"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:overScrollMode="ifContentScrolls"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp"
         android:scrollbars="none"
         app:layout_constraintBottom_toTopOf="@id/composerCard"
         app:layout_constraintEnd_toEndOf="parent"
@@ -102,6 +106,20 @@
             android:textAppearance="@style/TextAppearance.ChatDeepseek.Welcome"
             android:textStyle="normal" />
     </LinearLayout>
+
+    <!-- 用户上滑查看历史时出现；不自动抢滚动，只有点击后才回到底部。 -->
+    <Button
+        android:id="@+id/scrollToBottomButton"
+        style="@style/Widget.ChatDeepseek.Button.ScrollToBottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:text="@string/chat_back_to_bottom"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/composerCard"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:visibility="visible" />
 
     <!--
         输入卡片固定在底部；底部 inset 由 MainActivity 同时取导航栏与 IME 的较大值。

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 用户消息气泡：无描边，日/夜底色分别由 chat_user_bubble_background 提供。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/chat_user_bubble_background" />
+    <corners android:radius="18dp" />
+</shape>

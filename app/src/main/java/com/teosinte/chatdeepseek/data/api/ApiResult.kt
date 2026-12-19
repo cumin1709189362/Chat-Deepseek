@@ -22,4 +22,6 @@ sealed interface ApiFailure {
     data object Network : ApiFailure
     data object InvalidResponse : ApiFailure
     data class Http(val statusCode: Int, val serverMessage: String? = null) : ApiFailure
+    /** 流式响应已以 HTTP 200 开始，随后在 SSE 数据中收到 `error`。 */
+    data class StreamError(val serverMessage: String? = null) : ApiFailure
 }

@@ -37,6 +37,7 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.google.material)
     implementation(libs.okhttp)
+    implementation(libs.markwon.core)
     testImplementation(libs.junit)
     testImplementation(libs.json)
     testImplementation(libs.okhttp.mockwebserver)

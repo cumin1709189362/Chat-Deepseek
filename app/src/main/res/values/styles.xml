@@ -180,6 +180,26 @@
         <item name="android:textColor">@color/chat_error</item>
     </style>
 
+    <style name="Widget.ChatDeepseek.Button.ScrollToBottom" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:insetTop">4dp</item>
+        <item name="android:insetBottom">4dp</item>
+        <item name="cornerRadius">20dp</item>
+        <item name="backgroundTint">@color/chat_surface</item>
+        <item name="strokeColor">@color/chat_outline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/chat_text_primary</item>
+        <item name="rippleColor">@color/chat_ripple_neutral</item>
+        <item name="android:elevation">2dp</item>
+    </style>
+
     <style name="Widget.ChatDeepseek.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxCornerRadiusTopStart">16dp</item>
         <item name="boxCornerRadiusTopEnd">16dp</item>

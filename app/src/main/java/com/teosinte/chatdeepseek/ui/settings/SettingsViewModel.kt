@@ -261,6 +261,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     private fun ApiFailure.toBalanceFailure(): BalanceFailure = when (this) {
         ApiFailure.Network -> BalanceFailure.Network
         ApiFailure.InvalidResponse -> BalanceFailure.InvalidResponse
+        is ApiFailure.StreamError -> BalanceFailure.Unknown()
         is ApiFailure.Http -> when (statusCode) {
             401 -> BalanceFailure.Unauthorized
             402 -> BalanceFailure.InsufficientBalance
