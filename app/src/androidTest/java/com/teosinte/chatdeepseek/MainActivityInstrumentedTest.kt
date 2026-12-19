@@ -1,5 +1,6 @@
 package com.teosinte.chatdeepseek
 
+import android.view.View
 import android.widget.EditText
 import android.widget.TextView
 import androidx.core.content.res.ResourcesCompat
@@ -17,6 +18,7 @@ import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.google.android.material.chip.Chip
 import org.hamcrest.Matchers.not
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -54,6 +56,37 @@ class MainActivityInstrumentedTest {
 
         onView(withId(R.id.deepThinkChip)).perform(click())
         onView(withId(R.id.deepThinkChip)).check(matches(isNotChecked()))
+    }
+
+    @Test
+    fun deepThinkChip_isInsetAndSmallerWhileKeepingA48dpTouchTarget() {
+        activityRule.scenario.onActivity { activity ->
+            val card = activity.findViewById<View>(R.id.composerCard)
+            val chip = activity.findViewById<Chip>(R.id.deepThinkChip)
+            val addButton = activity.findViewById<View>(R.id.addButton)
+            val resources = activity.resources
+            val expectedChipRadius = resources.getDimension(R.dimen.chat_deep_think_corner_radius)
+            val visualHeight = resources.getDimension(R.dimen.chat_deep_think_height)
+            val startInset = resources.getDimension(R.dimen.chat_deep_think_start_inset)
+            val minimumTouchTarget = resources.getDimension(R.dimen.chat_action_button_size)
+
+            assertEquals("Chip should be a compact pill", expectedChipRadius, chip.chipCornerRadius, 0.5f)
+            assertEquals("Chip visual height should be smaller than before", visualHeight, chip.chipMinHeight, 0.5f)
+            assertEquals("Touch target must stay 48dp", minimumTouchTarget, chip.height.toFloat(), 1f)
+
+            val cardLocation = IntArray(2)
+            val chipLocation = IntArray(2)
+            val addButtonLocation = IntArray(2)
+            card.getLocationInWindow(cardLocation)
+            chip.getLocationInWindow(chipLocation)
+            addButton.getLocationInWindow(addButtonLocation)
+
+            assertEquals("Chip should be inset from the card's left edge", startInset, (chipLocation[0] - cardLocation[0]).toFloat(), 1f)
+            val touchInsetY = (chip.height - visualHeight) / 2f
+            val chipVisualCenterY = chipLocation[1] + touchInsetY + visualHeight / 2f
+            val addButtonCenterY = addButtonLocation[1] + addButton.height / 2f
+            assertEquals("Inset chip should align vertically with the add/send row", addButtonCenterY, chipVisualCenterY, 1f)
+        }
     }
 
     @Test

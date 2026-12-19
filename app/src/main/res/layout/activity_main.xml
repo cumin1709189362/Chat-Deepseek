@@ -103,80 +103,78 @@
             android:textStyle="normal" />
     </LinearLayout>
 
-    <!-- 输入卡片固定在底部；底部 inset 由 MainActivity 同时取导航栏与 IME 的较大值。 -->
-    <com.google.android.material.card.MaterialCardView
+    <!--
+        输入卡片固定在底部；底部 inset 由 MainActivity 同时取导航栏与 IME 的较大值。
+        卡片描边画在背景层，给内收后的“深度思考”Chip 留出清晰、独立的外轮廓。
+    -->
+    <LinearLayout
         android:id="@+id/composerCard"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_composer_card"
+        android:elevation="@dimen/chat_composer_elevation"
         android:layout_marginStart="@dimen/chat_composer_horizontal_margin"
         android:layout_marginEnd="@dimen/chat_composer_horizontal_margin"
         android:layout_marginBottom="@dimen/chat_composer_bottom_margin"
-        app:cardBackgroundColor="@color/chat_surface"
-        app:cardCornerRadius="@dimen/chat_composer_corner_radius"
-        app:cardElevation="@dimen/chat_composer_elevation"
+        android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:strokeColor="@color/chat_outline"
-        app:strokeWidth="1dp">
+        app:layout_constraintStart_toStartOf="parent">
+
+        <EditText
+            android:id="@+id/messageInput"
+            style="@style/Widget.ChatDeepseek.MessageInput"
+            android:hint="@string/input_hint"
+            android:importantForAutofill="no"
+            android:saveEnabled="true" />
 
         <LinearLayout
+            android:id="@+id/composerActions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:baselineAligned="false"
+            android:gravity="bottom"
+            android:orientation="horizontal">
 
-            <EditText
-                android:id="@+id/messageInput"
-                style="@style/Widget.ChatDeepseek.MessageInput"
-                android:hint="@string/input_hint"
-                android:importantForAutofill="no"
-                android:saveEnabled="true" />
-
-            <LinearLayout
-                android:id="@+id/composerActions"
-                android:layout_width="match_parent"
+            <com.google.android.material.chip.Chip
+                android:id="@+id/deepThinkChip"
+                style="@style/Widget.ChatDeepseek.DeepThinkChip"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp"
-                android:paddingBottom="8dp">
+                android:layout_marginStart="@dimen/chat_deep_think_start_inset"
+                android:layout_marginBottom="@dimen/chat_composer_action_inset"
+                android:checked="false"
+                android:saveEnabled="true"
+                android:text="@string/deep_think"
+                app:chipIcon="@drawable/ic_deep_think" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/deepThinkChip"
-                    style="@style/Widget.ChatDeepseek.DeepThinkChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="false"
-                    android:saveEnabled="true"
-                    android:text="@string/deep_think"
-                    app:chipIcon="@drawable/ic_deep_think" />
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
 
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
+            <ImageButton
+                android:id="@+id/addButton"
+                style="@style/Widget.ChatDeepseek.IconButton"
+                android:layout_marginBottom="@dimen/chat_composer_action_inset"
+                android:contentDescription="@string/add_attachment"
+                android:src="@drawable/ic_add"
+                app:tint="@color/chat_text_primary" />
 
-                <ImageButton
-                    android:id="@+id/addButton"
-                    style="@style/Widget.ChatDeepseek.IconButton"
-                    android:contentDescription="@string/add_attachment"
-                    android:src="@drawable/ic_add"
-                    app:tint="@color/chat_text_primary" />
-
-                <ImageButton
-                    android:id="@+id/sendButton"
-                    android:layout_width="@dimen/chat_action_button_size"
-                    android:layout_height="@dimen/chat_action_button_size"
-                    android:background="@drawable/bg_send_button"
-                    android:contentDescription="@string/send_message"
-                    android:enabled="false"
-                    android:padding="@dimen/chat_icon_padding"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/ic_send"
-                    app:tint="@color/send_button_icon_tint" />
-            </LinearLayout>
+            <ImageButton
+                android:id="@+id/sendButton"
+                android:layout_width="@dimen/chat_action_button_size"
+                android:layout_height="@dimen/chat_action_button_size"
+                android:layout_marginEnd="@dimen/chat_composer_action_inset"
+                android:layout_marginBottom="@dimen/chat_composer_action_inset"
+                android:background="@drawable/bg_send_button"
+                android:contentDescription="@string/send_message"
+                android:enabled="false"
+                android:padding="@dimen/chat_icon_padding"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_send"
+                app:tint="@color/send_button_icon_tint" />
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

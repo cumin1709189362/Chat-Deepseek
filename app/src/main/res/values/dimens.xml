@@ -14,6 +14,10 @@
     <dimen name="chat_composer_bottom_margin">20dp</dimen>
     <dimen name="chat_composer_corner_radius">24dp</dimen>
     <dimen name="chat_composer_elevation">2dp</dimen>
+    <dimen name="chat_composer_action_inset">8dp</dimen>
+    <dimen name="chat_deep_think_start_inset">16dp</dimen>
+    <dimen name="chat_deep_think_height">36dp</dimen>
+    <dimen name="chat_deep_think_corner_radius">18dp</dimen>
     <dimen name="chat_input_min_height">48dp</dimen>
     <dimen name="chat_input_vertical_padding">11dp</dimen>
     <dimen name="chat_icon_padding">12dp</dimen>

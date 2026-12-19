@@ -67,7 +67,11 @@
         <item name="chipStrokeWidth">1dp</item>
         <item name="chipIconTint">@color/deep_think_chip_content</item>
         <item name="chipIconSize">16dp</item>
-        <item name="chipMinHeight">36dp</item>
+        <!-- 视觉上是 36dp 高的全圆角胶囊；透明触控区仍扩展到 48dp。 -->
+        <item name="chipCornerRadius">@dimen/chat_deep_think_corner_radius</item>
+        <item name="chipMinHeight">@dimen/chat_deep_think_height</item>
+        <item name="chipMinTouchTargetSize">@dimen/chat_action_button_size</item>
+        <item name="ensureMinTouchTargetSize">true</item>
         <item name="chipStartPadding">8dp</item>
         <item name="iconStartPadding">0dp</item>
         <item name="iconEndPadding">0dp</item>
