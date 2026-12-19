@@ -3,6 +3,7 @@
     <!-- 夜间色板：与日间资源同名，系统切换深色模式时自动选用。 -->
     <color name="chat_background">#121417</color>
     <color name="chat_surface">#1B2026</color>
+    <color name="chat_composer_surface">#1B2026</color>
     <color name="chat_surface_variant">#272D35</color>
     <color name="chat_outline">#343C46</color>
 
@@ -23,6 +24,8 @@
     <color name="chat_user_bubble_text">#E6F0FF</color>
     <color name="chat_assistant_text">#E8E8E8</color>
 
-    <color name="chat_ripple">#33F0A387</color>
+    <color name="chat_ripple">#1AF0A387</color>
+    <color name="chat_ripple_neutral">#14FFFFFF</color>
+    <color name="chat_ripple_on_accent">#14000000</color>
     <color name="chat_scrim">#99000000</color>
 </resources>

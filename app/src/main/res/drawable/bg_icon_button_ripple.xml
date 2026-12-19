@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 图标按钮：48dp 触控区不变，ripple 只在居中的 40dp 圆形内出现，不再使用 borderless 扩散。 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/chat_ripple_neutral"
+    android:exitFadeDuration="100">
+    <item android:id="@android:id/mask">
+        <inset android:inset="4dp">
+            <shape android:shape="oval">
+                <solid android:color="@android:color/white" />
+            </shape>
+        </inset>
+    </item>
+</ripple>

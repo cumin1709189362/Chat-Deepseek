@@ -55,6 +55,8 @@ class ColorResourcesInstrumentedTest {
             R.color.chat_user_bubble_text,
             R.color.chat_assistant_text,
             R.color.chat_ripple,
+            R.color.chat_ripple_neutral,
+            R.color.chat_ripple_on_accent,
             R.color.chat_scrim,
         )
 

@@ -27,7 +27,7 @@
         <item name="android:layout_width">@dimen/chat_action_button_size</item>
         <item name="android:layout_height">@dimen/chat_action_button_size</item>
         <item name="android:padding">@dimen/chat_icon_padding</item>
-        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:background">@drawable/bg_icon_button_ripple</item>
         <item name="android:scaleType">centerInside</item>
     </style>
 
@@ -62,7 +62,9 @@
         <item name="android:textColor">@color/deep_think_chip_content</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textStyle">normal</item>
+        <item name="chipSurfaceColor">@color/chat_composer_surface</item>
         <item name="chipBackgroundColor">@color/deep_think_chip_background</item>
+        <item name="rippleColor">@color/chat_ripple</item>
         <item name="chipStrokeColor">@color/deep_think_chip_stroke</item>
         <item name="chipStrokeWidth">1dp</item>
         <item name="chipIconTint">@color/deep_think_chip_content</item>
