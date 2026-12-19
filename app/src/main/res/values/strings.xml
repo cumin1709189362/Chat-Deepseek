@@ -29,6 +29,14 @@
     <string name="chat_error_unknown">对话请求失败，请稍后重试</string>
     <string name="chat_settings_read_failed">无法读取设置，请稍后重试</string>
 
+    <!-- Markdown / LaTeX 降级文案：只显示状态，不把无法渲染的源码混入正文。 -->
+    <string name="markdown_formula_pending">公式生成中…</string>
+    <string name="markdown_formula_unclosed">公式未闭合</string>
+    <string name="markdown_formula_error">公式无法渲染</string>
+    <string name="markdown_image_placeholder">图片</string>
+    <string name="markdown_image_with_alt">图片：%1$s</string>
+    <string name="markdown_footnote_title">脚注</string>
+
     <!-- 阶段 A 的可见控件占位反馈；真正功能在对应阶段接入后替换。 -->
     <string name="history_coming_soon">历史会话功能将在后续阶段接入</string>
     <string name="new_chat_coming_soon">新会话功能将在后续阶段接入</string>

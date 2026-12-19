@@ -3,6 +3,7 @@ package com.teosinte.chatdeepseek.ui.main
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.text.Spanned
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
@@ -10,15 +11,17 @@ import com.teosinte.chatdeepseek.R
 import com.teosinte.chatdeepseek.databinding.ItemMessageAssistantBinding
 import com.teosinte.chatdeepseek.databinding.ItemMessageUserBinding
 import com.teosinte.chatdeepseek.data.api.ChatRole
-import io.noties.markwon.Markwon
+import io.noties.markwon.ext.tables.TableAwareMovementMethod
+import java.io.Closeable
 
 /**
  * 消息列表适配器。整份消息只在发送、完成或旋转恢复时做一次 DiffUtil；
  * 流式阶段通过 [updateStreamingContent] 只刷新最后一条 AI 消息的 payload。
  */
 class ChatMessageAdapter(
-    private val markwon: Markwon,
-) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+    private val markdownRenderer: ChatMarkdownRenderer,
+    private val onAssistantContentHeightChanged: () -> Unit = {},
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>(), Closeable {
 
     private val items = mutableListOf<ChatMessage>()
 
@@ -83,9 +86,14 @@ class ChatMessageAdapter(
 
             else -> AssistantMessageHolder(
                 ItemMessageAssistantBinding.inflate(inflater, parent, false),
-                markwon,
+                markdownRenderer,
+                onAssistantContentHeightChanged,
             )
         }
+    }
+
+    override fun close() {
+        markdownRenderer.close()
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
@@ -119,8 +127,18 @@ class ChatMessageAdapter(
 
     private class AssistantMessageHolder(
         private val binding: ItemMessageAssistantBinding,
-        private val markwon: Markwon,
+        private val markdownRenderer: ChatMarkdownRenderer,
+        private val onContentHeightChanged: () -> Unit,
     ) : RecyclerView.ViewHolder(binding.root) {
+
+        init {
+            // 表格单元格里的链接需要专用 MovementMethod；普通链接仍由 Markwon 的 LinkSpan 交给系统打开。
+            binding.assistantMessageText.movementMethod = TableAwareMovementMethod.create()
+            binding.assistantMessageText.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
+                if (bottom - top != oldBottom - oldTop) onContentHeightChanged()
+            }
+        }
+
         fun bind(message: ChatMessage) {
             val context = binding.root.context
             val hasContent = message.content.isNotEmpty()
@@ -140,7 +158,18 @@ class ChatMessageAdapter(
                     ContextCompat.getColor(context, R.color.chat_assistant_text),
                 )
                 binding.assistantMessageText.visibility = View.VISIBLE
-                markwon.setMarkdown(binding.assistantMessageText, message.content)
+                val rendered: Spanned = try {
+                    markdownRenderer.render(
+                        messageId = message.id,
+                        markdown = message.content,
+                        streaming = message.status == ChatMessageStatus.STREAMING,
+                    )
+                } catch (t: Throwable) {
+                    // 单个异常公式/畸形扩展不能拖垮对话页；保留完整纯文本作为最后的安全网。
+                    android.util.Log.w("ChatMarkdown", "Markdown rendering failed; falling back to plain text", t)
+                    android.text.SpannableStringBuilder(message.content)
+                }
+                markdownRenderer.setParsedMarkdown(binding.assistantMessageText, rendered)
             } else {
                 val shownText = placeholder.orEmpty()
                 binding.assistantMessageText.text = shownText

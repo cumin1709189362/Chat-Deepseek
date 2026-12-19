@@ -83,7 +83,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupMessageList() {
-        chatAdapter = ChatMessageAdapter(ChatMarkdown.create(this))
+        chatAdapter = ChatMessageAdapter(
+            markdownRenderer = ChatMarkdown.create(this),
+            onAssistantContentHeightChanged = {
+                if (isNearBottom) scheduleScrollToBottom()
+            },
+        )
         binding.messageList.layoutManager = LinearLayoutManager(this)
         binding.messageList.adapter = chatAdapter
         // 流式只刷新最后一条的 payload；关闭 ItemAnimator 避免整项交叉淡入或位移动画。
@@ -255,6 +260,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun openSettings() {
         startActivity(Intent(this, SettingsActivity::class.java))
+    }
+
+    override fun onDestroy() {
+        if (::chatAdapter.isInitialized) chatAdapter.close()
+        super.onDestroy()
     }
 
     private fun showPlaceholder(@StringRes messageRes: Int) {

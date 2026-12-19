@@ -24,6 +24,14 @@
     <color name="chat_user_bubble_text">#E6F0FF</color>
     <color name="chat_assistant_text">#E8E8E8</color>
 
+    <!-- Markdown：夜间代码、引用、表格和分隔线。 -->
+    <color name="chat_markdown_code_background">#20262D</color>
+    <color name="chat_markdown_quote_bar">#748191</color>
+    <color name="chat_markdown_rule">#46505D</color>
+    <color name="chat_markdown_table_header">#2A323C</color>
+    <color name="chat_markdown_table_row">#1F252C</color>
+    <color name="chat_markdown_table_border">#4A5564</color>
+
     <color name="chat_ripple">#1AF0A387</color>
     <color name="chat_ripple_neutral">#14FFFFFF</color>
     <color name="chat_ripple_on_accent">#14000000</color>
