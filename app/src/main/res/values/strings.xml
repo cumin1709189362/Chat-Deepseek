@@ -44,9 +44,7 @@
 
     <string name="settings_section_options">对话选项</string>
     <string name="settings_web_search_title">网络搜索</string>
-    <string name="settings_web_search_description">允许模型在需要时联网搜索并附上来源，默认开启。</string>
     <string name="settings_thinking_title">思考模式</string>
-    <string name="settings_thinking_description">开启后使用低强度思考，关闭则直接回答；默认关闭。</string>
 
     <string name="settings_balance_title">账户余额</string>
     <string name="settings_balance_no_key">尚未设置 API Key</string>

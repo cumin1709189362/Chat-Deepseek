@@ -27,6 +27,7 @@
 - **默认提示词**：多行输入，显式点击“保存提示词”后写入 Preferences DataStore；作为后续对话的 System Prompt，保存前去掉首尾空白。“有未保存的修改/已保存”状态可见。当前不会发送到任何接口，阶段 C 才会进入请求。
 - **网络搜索模式**：默认开启，切换后立即保存；在未来的 Chat Completions 请求中开启表示在 `tools` 中声明 `{"type":"deepseek_web_search"}`，关闭表示不声明该工具。
 - **思考模式**：默认关闭，切换后立即保存；主页“深度思考” Chip 与设置页开关同步。开启时对外请求参数为 `reasoning_effort: "low"`，关闭时为 `reasoning_effort: "none"`。**官方接口没有 `off` 这个合法值**，因此 `off` 仅作为界面语义，网络值映射为 `none`。默认值、映射与模型名 `deepseek-flash` 集中在 `AppSettings`。
+- **对话选项布局**：卡片内只保留“网络搜索”“思考模式”两行标题与右侧开关；每行最小高度 `48dp` 并垂直居中，卡片内部上下 padding 为 `4dp`，分隔线不再带上下留白。原来的两段说明文字及对应字符串资源已删除，开关状态、颜色与保存逻辑未改。
 - 设置页与主页采用同一进程级 `SettingsRepository`、`DeepSeekApi`；页面重新进入或旋转时，提示词和 Key 草稿由 ViewModel 保留，尚未保存的输入不会被服务端旧值覆盖。
 - **阶段边界**：阶段 B 实际调用的是官方余额接口，用来验证 Key 与刷新余额；真正的 `POST /chat/completions` 对话发送、SSE 流式解析、System Prompt 注入和搜索/思考参数随请求发出要等阶段 C 接入。目前没有聊天界面，也没有用真实 Key 消耗 Token 做测试。
 
