@@ -1,23 +1,33 @@
 package com.teosinte.chatdeepseek
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.teosinte.chatdeepseek.databinding.ActivityMainBinding
+import com.teosinte.chatdeepseek.ui.main.MainEvent
+import com.teosinte.chatdeepseek.ui.main.MainViewModel
+import kotlinx.coroutines.launch
 
 /**
- * 阶段 A 的 View 体系宿主：只负责主题、布局骨架、键盘/系统栏避让和占位反馈。
- * 对话、设置、附件与历史分别留到后续阶段接入，不在这里伪造业务结果。
+ * 主页宿主：负责主题、布局骨架、键盘/系统栏避让，以及进入设置页和同步思考模式。
+ * 对话、附件与历史仍留到后续阶段接入，不在这里伪造业务结果。
  */
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private val viewModel: MainViewModel by viewModels()
+    private var renderingThinking = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,7 +37,8 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         applySafeAreaAndImeInsets()
-        bindStageAPlaceholders()
+        bindUiActions()
+        bindThinkingMode()
     }
 
     /**
@@ -53,7 +64,7 @@ class MainActivity : AppCompatActivity() {
         ViewCompat.requestApplyInsets(root)
     }
 
-    private fun bindStageAPlaceholders() {
+    private fun bindUiActions() {
         binding.historyButton.setOnClickListener {
             showPlaceholder(R.string.history_coming_soon)
         }
@@ -61,7 +72,7 @@ class MainActivity : AppCompatActivity() {
             showPlaceholder(R.string.new_chat_coming_soon)
         }
         binding.settingsButton.setOnClickListener {
-            showPlaceholder(R.string.settings_coming_soon)
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
         binding.addButton.setOnClickListener {
             showPlaceholder(R.string.attachment_coming_soon)
@@ -74,6 +85,35 @@ class MainActivity : AppCompatActivity() {
             binding.sendButton.isEnabled = !text.isNullOrBlank()
         }
         binding.sendButton.isEnabled = !binding.messageInput.text.isNullOrBlank()
+    }
+
+    /** 主页 Chip 与设置页“思考模式”开关读写同一个 DataStore 值。 */
+    private fun bindThinkingMode() {
+        binding.deepThinkChip.setOnCheckedChangeListener { _, checked ->
+            if (!renderingThinking) viewModel.setThinkingEnabled(checked)
+        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.thinkingEnabled.collect { enabled ->
+                        if (binding.deepThinkChip.isChecked != enabled) {
+                            renderingThinking = true
+                            binding.deepThinkChip.isChecked = enabled
+                            renderingThinking = false
+                        }
+                    }
+                }
+                launch {
+                    viewModel.events.collect { event ->
+                        when (event) {
+                            MainEvent.ThinkingSaveFailed -> {
+                                Toast.makeText(this@MainActivity, R.string.settings_snackbar_thinking_save_failed, Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private fun showPlaceholder(@StringRes messageRes: Int) {

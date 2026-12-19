@@ -16,6 +16,54 @@
         <item name="android:textStyle">normal</item>
     </style>
 
+    <style name="TextAppearance.ChatDeepseek.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textColor">@color/chat_text_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.ChatDeepseek.ItemTitle" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textColor">@color/chat_text_primary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.ChatDeepseek.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textColor">@color/chat_text_secondary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.ChatDeepseek.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textColor">@color/chat_text_secondary</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.ChatDeepseek.BalanceValue" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textColor">@color/chat_text_primary</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.ChatDeepseek.BalanceMessage" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textColor">@color/chat_text_secondary</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
     <style name="Widget.ChatDeepseek.TextView" parent="Widget.AppCompat.TextView">
         <item name="android:fontFamily">@font/misans_regular</item>
         <item name="fontFamily">@font/misans_regular</item>
@@ -83,5 +131,67 @@
         <item name="chipIconVisible">true</item>
         <item name="checkedIconVisible">false</item>
         <item name="closeIconVisible">false</item>
+    </style>
+
+    <style name="Widget.ChatDeepseek.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="backgroundTint">@color/settings_primary_button_background</item>
+        <item name="android:textColor">@color/settings_primary_button_text</item>
+        <item name="rippleColor">@color/chat_ripple_on_accent</item>
+    </style>
+
+    <style name="Widget.ChatDeepseek.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textColor">@color/chat_text_secondary</item>
+        <item name="rippleColor">@color/chat_ripple</item>
+    </style>
+
+    <style name="Widget.ChatDeepseek.Button.DangerText" parent="Widget.ChatDeepseek.Button.Text">
+        <item name="android:textColor">@color/chat_error</item>
+    </style>
+
+    <style name="Widget.ChatDeepseek.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+        <item name="boxStrokeColor">@color/settings_input_stroke</item>
+        <item name="boxStrokeErrorColor">@color/chat_error</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintEnabled">false</item>
+        <item name="android:textColorHint">@color/chat_text_secondary</item>
+        <item name="errorTextColor">@color/chat_error</item>
+        <item name="helperTextTextColor">@color/chat_text_secondary</item>
+        <item name="errorIconTint">@color/chat_error</item>
+        <item name="endIconTint">@color/chat_text_secondary</item>
+    </style>
+
+    <style name="Widget.ChatDeepseek.TextInputEditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:fontFamily">@font/misans_regular</item>
+        <item name="fontFamily">@font/misans_regular</item>
+        <item name="android:textColor">@color/chat_text_primary</item>
+        <item name="android:textColorHint">@color/chat_text_hint</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">normal</item>
     </style>
 </resources>

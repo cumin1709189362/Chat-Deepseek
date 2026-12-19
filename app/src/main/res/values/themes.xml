@@ -25,6 +25,7 @@
         <item name="android:textColorHint">@color/chat_text_hint</item>
         <item name="android:fontFamily">@font/misans_regular</item>
         <item name="fontFamily">@font/misans_regular</item>
+        <item name="materialButtonStyle">@style/Widget.ChatDeepseek.Button.Primary</item>
         <item name="android:textViewStyle">@style/Widget.ChatDeepseek.TextView</item>
 
         <item name="android:windowBackground">@color/chat_background</item>

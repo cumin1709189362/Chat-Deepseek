@@ -1,0 +1,24 @@
+package com.teosinte.chatdeepseek.data.settings
+
+/**
+ * 用户可配置的全部对话设置。API Key 为非空时表示本机已经保存了 Key。
+ *
+ * [reasoningEffort] 是对外协议映射：界面上的思考开关只有开启/关闭，
+ * DeepSeek Chat Completions 接受的取值则是 `low` 与 `none`。
+ */
+data class AppSettings(
+    val apiKey: String? = null,
+    val defaultPrompt: String = "",
+    val webSearchEnabled: Boolean = true,
+    val thinkingEnabled: Boolean = false,
+) {
+    val reasoningEffort: String
+        get() = if (thinkingEnabled) THINKING_EFFORT_LOW else THINKING_EFFORT_OFF
+
+    companion object {
+        const val MODEL = "deepseek-flash"
+        const val THINKING_EFFORT_LOW = "low"
+        const val THINKING_EFFORT_OFF = "none"
+        const val WEB_SEARCH_TOOL = "deepseek_web_search"
+    }
+}
