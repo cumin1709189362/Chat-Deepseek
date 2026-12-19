@@ -3,6 +3,7 @@ package com.teosinte.chatdeepseek
 import android.view.View
 import android.widget.EditText
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
@@ -19,6 +20,7 @@ import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.android.material.chip.Chip
+import com.google.android.material.R as MaterialR
 import org.hamcrest.Matchers.not
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -56,6 +58,29 @@ class MainActivityInstrumentedTest {
 
         onView(withId(R.id.deepThinkChip)).perform(click())
         onView(withId(R.id.deepThinkChip)).check(matches(isNotChecked()))
+    }
+
+    @Test
+    fun deepThinkChip_disablesMaterialElevationOverlaySoUncheckedFillMatchesComposer() {
+        activityRule.scenario.onActivity { activity ->
+            val chip = activity.findViewById<Chip>(R.id.deepThinkChip)
+            val overlayAttrs = chip.context.obtainStyledAttributes(
+                intArrayOf(MaterialR.attr.elevationOverlayEnabled),
+            )
+            val overlayEnabled = try {
+                overlayAttrs.getBoolean(0, true)
+            } finally {
+                overlayAttrs.recycle()
+            }
+            assertEquals("Chip must not receive primary elevation tint", false, overlayEnabled)
+
+            val background = ContextCompat.getColorStateList(chip.context, R.color.deep_think_chip_background)!!
+            assertEquals(
+                "Unchecked chip must use the same color as the composer card",
+                ContextCompat.getColor(activity, R.color.chat_composer_surface),
+                background.getColorForState(intArrayOf(), 0),
+            )
+        }
     }
 
     @Test

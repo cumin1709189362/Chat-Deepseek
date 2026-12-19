@@ -97,7 +97,7 @@ class ColorResourcesInstrumentedTest {
                 background.getColorForState(checked, 0),
             )
             assertEquals(
-                ContextCompat.getColor(context, R.color.chat_surface),
+                ContextCompat.getColor(context, R.color.chat_composer_surface),
                 background.getColorForState(unchecked, 0),
             )
             assertEquals(

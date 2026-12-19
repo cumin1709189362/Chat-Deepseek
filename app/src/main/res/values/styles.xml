@@ -64,6 +64,16 @@
         <item name="android:textStyle">normal</item>
     </style>
 
+    <!--
+        输入卡片有 2dp elevation，Chip 会继承这个高度。Material 的 ChipDrawable 会把
+        等于 colorSurface 的未选中底色再叠加一层 colorPrimary elevation overlay，
+        因而比卡片底色偏橙。只在这一个 Chip 的主题覆盖里关闭该染色；
+        不修改全局主题、两种状态的底色资源、文字、边框或水波纹。
+    -->
+    <style name="ThemeOverlay.ChatDeepseek.DeepThinkChip" parent="ThemeOverlay.Material3.Chip">
+        <item name="elevationOverlayEnabled">false</item>
+    </style>
+
     <style name="Widget.ChatDeepseek.TextView" parent="Widget.AppCompat.TextView">
         <item name="android:fontFamily">@font/misans_regular</item>
         <item name="fontFamily">@font/misans_regular</item>
@@ -107,6 +117,7 @@
     <style name="Widget.ChatDeepseek.DeepThinkChip" parent="Widget.Material3.Chip.Filter">
         <item name="android:fontFamily">@font/misans_regular</item>
         <item name="fontFamily">@font/misans_regular</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.ChatDeepseek.DeepThinkChip</item>
         <item name="android:textColor">@color/deep_think_chip_content</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textStyle">normal</item>

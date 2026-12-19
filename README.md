@@ -13,6 +13,7 @@
 - `MiSans-Regular.ttf` 已接入基础 Theme、TextView 样式、标题、问候语、输入框、设置页与按钮文本；当前所有界面文字都使用 Regular，不合成粗体。
 - 主页面顶栏包含历史按钮、标题、新会话、设置；中部为欢迎空状态；底部输入卡片包含多行输入、深度思考 Chip、加号和发送。历史、新会话、加号、发送仍是占位提示；“深度思考”已与设置页的思考模式共用持久化状态。设置齿轮进入真正的设置页。
 - “深度思考”使用 Material Filter Chip，位于输入卡片底部操作区左侧，不恢复独立搜索按钮。未选中时图标/文字为中性灰，选中时与品牌色一致；视觉高度 `36dp`、全圆角 `18dp`，从卡片左侧内收 `16dp`，透明触控区保持 `48dp` 并与右侧按钮中心对齐。
+- “深度思考”未选中底板与输入卡片共用 `chat_composer_surface`（日间 `#FFFDF9`、夜间 `#1B2026`）；选中底板仍为 `chat_brand_container`（日间 `#F7E5DF`、夜间 `#302520`）。该 Chip 的专用 `materialThemeOverlay` 关闭了 `elevationOverlayEnabled`，避免继承输入卡片的 `2dp` elevation 后，Material 对等于 `colorSurface` 的未选中底色再叠加 `colorPrimary`（橙/砖红）elevation overlay；未修改全局主题、selector、圆角、边框、图标、文字和点击态。
 - 输入卡片使用 `24dp` 圆角背景与 `1dp` 描边，在安全区之上保留 `20dp` 底部间距；根布局同时读取 `systemBars + displayCutout` 与 `ime` inset，底部取较大值，输入卡片避开键盘与系统栏。
 - 水波纹保持有界、低透明度：顶栏图标与“+”使用 `48dp` 触控区内的 `40dp` 圆形 ripple；发送按钮限制在内部 `40dp` 圆形；深度思考 Chip 使用约 7–10% 的淡色品牌 ripple。退出淡出 `100ms`。
 - API Key、提示词、开关与余额状态没有任何测试假数据。`.gitignore` 覆盖构建产物、本机配置、IDE 文件、日志与签名材料；`allowBackup=false`，并通过 `data_extraction_rules` 排除云备份与设备迁移。
