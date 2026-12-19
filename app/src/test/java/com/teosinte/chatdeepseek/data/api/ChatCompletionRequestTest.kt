@@ -20,9 +20,11 @@ class ChatCompletionRequestTest {
         assertEquals("none", body.getString("reasoning_effort"))
         assertTrue(body.getBoolean("stream"))
         val messages = body.getJSONArray("messages")
-        assertEquals(1, messages.length())
-        assertEquals("user", messages.getJSONObject(0).getString("role"))
-        assertEquals("你好", messages.getJSONObject(0).getString("content"))
+        assertEquals(2, messages.length())
+        assertEquals("system", messages.getJSONObject(0).getString("role"))
+        assertEquals(AppSettings.DEFAULT_SYSTEM_PROMPT, messages.getJSONObject(0).getString("content"))
+        assertEquals("user", messages.getJSONObject(1).getString("role"))
+        assertEquals("你好", messages.getJSONObject(1).getString("content"))
         val tools = body.getJSONArray("tools")
         assertEquals(1, tools.length())
         assertEquals("deepseek_web_search", tools.getJSONObject(0).getString("type"))
@@ -40,20 +42,31 @@ class ChatCompletionRequestTest {
     }
 
     @Test
-    fun defaultPrompt_isSentAsLeadingSystemMessageAndBlankPromptIsOmitted() {
+    fun builtInPrompt_isSentAsLeadingSystemMessageWhenPromptIsOmittedOrBlank() {
         val messages = listOf(ChatRequestMessage(ChatRole.USER, "你好"))
-        val withPrompt = DeepSeekChatRequest.buildJson(
-            messages,
-            AppSettings(defaultPrompt = "你是一位严谨的助手。"),
-        )
-        val system = withPrompt.getJSONArray("messages").getJSONObject(0)
-        assertEquals("system", system.getString("role"))
-        assertEquals("你是一位严谨的助手。", system.getString("content"))
-        assertEquals(2, withPrompt.getJSONArray("messages").length())
+        listOf(AppSettings(), AppSettings(defaultPrompt = ""), AppSettings(defaultPrompt = " \n ")).forEach { settings ->
+            val body = DeepSeekChatRequest.buildJson(messages, settings)
+            val wireMessages = body.getJSONArray("messages")
 
-        val withoutPrompt = DeepSeekChatRequest.buildJson(messages, AppSettings(defaultPrompt = ""))
-        assertEquals(1, withoutPrompt.getJSONArray("messages").length())
-        assertEquals("user", withoutPrompt.getJSONArray("messages").getJSONObject(0).getString("role"))
+            assertEquals(2, wireMessages.length())
+            assertEquals("system", wireMessages.getJSONObject(0).getString("role"))
+            assertEquals(AppSettings.DEFAULT_SYSTEM_PROMPT, wireMessages.getJSONObject(0).getString("content"))
+            assertEquals("user", wireMessages.getJSONObject(1).getString("role"))
+        }
+    }
+
+    @Test
+    fun customPrompt_isSentVerbatimWithoutForcingBuiltInRules() {
+        val customPrompt = "你是一位严谨的助手。"
+        val body = DeepSeekChatRequest.buildJson(
+            listOf(ChatRequestMessage(ChatRole.USER, "你好")),
+            AppSettings(defaultPrompt = customPrompt),
+        )
+        val system = body.getJSONArray("messages").getJSONObject(0)
+
+        assertEquals("system", system.getString("role"))
+        assertEquals(customPrompt, system.getString("content"))
+        assertEquals(2, body.getJSONArray("messages").length())
     }
 
     @Test
@@ -68,12 +81,13 @@ class ChatCompletionRequestTest {
         )
 
         val history = body.getJSONArray("messages")
-        assertEquals(3, history.length())
-        assertEquals("assistant", history.getJSONObject(1).getString("role"))
-        assertEquals("第一答", history.getJSONObject(1).getString("content"))
-        assertEquals("推理内容", history.getJSONObject(1).getString("reasoning_content"))
-        assertFalse(history.getJSONObject(0).has("reasoning_content"))
-        assertFalse(history.getJSONObject(2).has("reasoning_content"))
+        assertEquals(4, history.length())
+        assertEquals("system", history.getJSONObject(0).getString("role"))
+        assertEquals("assistant", history.getJSONObject(2).getString("role"))
+        assertEquals("第一答", history.getJSONObject(2).getString("content"))
+        assertEquals("推理内容", history.getJSONObject(2).getString("reasoning_content"))
+        assertFalse(history.getJSONObject(1).has("reasoning_content"))
+        assertFalse(history.getJSONObject(3).has("reasoning_content"))
     }
 
     @Test
@@ -88,7 +102,8 @@ class ChatCompletionRequestTest {
         )
 
         val history = body.getJSONArray("messages")
-        assertFalse(history.getJSONObject(1).has("reasoning_content"))
+        assertEquals(4, history.length())
+        assertFalse(history.getJSONObject(2).has("reasoning_content"))
         assertFalse(body.has("tools"))
         assertEquals("low", body.getString("reasoning_effort"))
     }
@@ -104,7 +119,7 @@ class ChatCompletionRequestTest {
             settings = AppSettings(webSearchEnabled = true, thinkingEnabled = false),
         )
 
-        val assistant = body.getJSONArray("messages").getJSONObject(1)
+        val assistant = body.getJSONArray("messages").getJSONObject(2)
         assertEquals("assistant", assistant.getString("role"))
         assertFalse(assistant.has("reasoning_content"))
         assertEquals("none", body.getString("reasoning_effort"))

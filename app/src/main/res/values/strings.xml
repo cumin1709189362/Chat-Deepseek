@@ -59,7 +59,7 @@
     <string name="settings_clear">清除</string>
 
     <string name="settings_section_prompt">默认提示词</string>
-    <string name="settings_prompt_description">将作为每次对话的 System Prompt。</string>
+    <string name="settings_prompt_description">将作为每次对话的 System Prompt；留空使用内置默认提示词，自定义内容原样发送。</string>
     <string name="settings_prompt_hint">例如：你是一位严谨、友好的助手。</string>
     <string name="settings_prompt_save">保存提示词</string>
     <string name="settings_prompt_saving">保存中…</string>

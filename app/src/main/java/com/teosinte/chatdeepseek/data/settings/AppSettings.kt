@@ -8,14 +8,24 @@ package com.teosinte.chatdeepseek.data.settings
  */
 data class AppSettings(
     val apiKey: String? = null,
-    val defaultPrompt: String = "",
+    val defaultPrompt: String = DEFAULT_SYSTEM_PROMPT,
     val webSearchEnabled: Boolean = true,
     val thinkingEnabled: Boolean = false,
 ) {
     val reasoningEffort: String
         get() = if (thinkingEnabled) THINKING_EFFORT_LOW else THINKING_EFFORT_OFF
 
+    /** 实际发送的系统提示词；留空时使用内置默认值，非空自定义内容保持原样。 */
+    val systemPrompt: String
+        get() = resolveDefaultPrompt(defaultPrompt)
+
     companion object {
+        const val DEFAULT_SYSTEM_PROMPT =
+            "公式仅用基础 LaTeX，避免 `\\ce`等冷门或复杂写法"
+
+        fun resolveDefaultPrompt(savedPrompt: String?): String =
+            if (savedPrompt.isNullOrBlank()) DEFAULT_SYSTEM_PROMPT else savedPrompt
+
         const val MODEL = "deepseek-flash"
         const val THINKING_EFFORT_LOW = "low"
         const val THINKING_EFFORT_OFF = "none"

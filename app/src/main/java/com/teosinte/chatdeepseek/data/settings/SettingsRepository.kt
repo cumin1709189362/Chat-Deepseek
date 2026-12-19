@@ -41,7 +41,7 @@ class SettingsRepository(
     val settings: Flow<AppSettings> = combine(preferences, storedApiKey) { prefs, apiKey ->
         AppSettings(
             apiKey = apiKey,
-            defaultPrompt = prefs[KEY_DEFAULT_PROMPT].orEmpty(),
+            defaultPrompt = AppSettings.resolveDefaultPrompt(prefs[KEY_DEFAULT_PROMPT]),
             webSearchEnabled = prefs[KEY_WEB_SEARCH] ?: true,
             thinkingEnabled = prefs[KEY_THINKING] ?: false,
         )

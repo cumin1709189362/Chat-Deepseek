@@ -1,6 +1,7 @@
 package com.teosinte.chatdeepseek.ui.settings
 
 import com.teosinte.chatdeepseek.data.api.AccountBalance
+import com.teosinte.chatdeepseek.data.settings.AppSettings
 
 enum class ApiKeyInputError {
     BLANK,
@@ -42,8 +43,8 @@ data class SettingsUiState(
     val apiKeyDirty: Boolean = false,
     val apiKeyError: ApiKeyInputError? = null,
     val isSavingApiKey: Boolean = false,
-    val defaultPromptDraft: String = "",
-    val savedDefaultPrompt: String = "",
+    val defaultPromptDraft: String = AppSettings.DEFAULT_SYSTEM_PROMPT,
+    val savedDefaultPrompt: String = AppSettings.DEFAULT_SYSTEM_PROMPT,
     val promptDirty: Boolean = false,
     val isSavingPrompt: Boolean = false,
     val webSearchEnabled: Boolean = true,

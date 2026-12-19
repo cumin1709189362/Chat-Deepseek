@@ -25,11 +25,11 @@ object DeepSeekChatRequest {
     fun buildJson(messages: List<ChatRequestMessage>, settings: AppSettings): JSONObject {
         val wireMessages = JSONArray()
 
-        if (settings.defaultPrompt.isNotBlank()) {
+        if (settings.systemPrompt.isNotBlank()) {
             wireMessages.put(
                 JSONObject()
                     .put("role", "system")
-                    .put("content", settings.defaultPrompt),
+                    .put("content", settings.systemPrompt),
             )
         }
 
